@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жүректен жүрекке</title>
+
+    <style>
+        /* ===== Жалпы стиль ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Times New Roman", serif;
+        }
+
+        body {
+            line-height: 1.5;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            font-size: 17px;
+            color: black;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #fccee7;
+        }
+
+        /* ===== Басты бет ===== */
+        #home {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            background: linear-gradient(-45deg,#ffffff,#82546c,#ffc0cb,#ffe4e1);
+            background-size: 200% 200%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #home h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        #home h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        #home p {
+            font-size: 22px;
+        }
+
+        /* ===== Login Modal ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .close {
+            cursor: pointer;
+            color: red;
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="header-inner">
+
+        <div style="display:flex;align-items:center;gap:10px;">
+            <img src="IMG/logo.png" style="width:120px;">
+            <strong style="color:#0b5d4a;">ЖҮРЕКТЕН ЖҮРЕККЕ</strong>
+        </div>
+
+        <ul class="navbar">
+            <li><a href="#home">Басты бет</a></li>
+            <li><a href="#mission">Миссия</a></li>
+            <li><a href="#how">Қалай жұмыс істейміз</a></li>
+            <li><a href="#donate">Қолдау</a></li>
+            <li><a href="#rules">Ережелер</a></li>
+            <li><a href="#ourprojects">Біздің айдарлар</a></li>
+            <li><a href="#contact">Байланыс</a></li>
+        </ul>
+
+        <button onclick="openLogin()" style="
+            background:#d39b6a;
+            border:none;
+            padding:8px 18px;
+            border-radius:20px;
+            color:white;
+            cursor:pointer;
+        ">
+            Кіру
+        </button>
+
+    </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+    <h1>Жүректен жүрекке ❤️</h1>
+    <h2>Сенің көмегің - олардың үміті</h2>
+    <p>Әрбір шағын қолдау - үлкен өзгеріс</p>
+</section>
+
+<!-- ===== LOGIN / REGISTRATION ===== -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">✖</span>
+        <h2>Кіру / Тіркелу</h2>
+
+        <input type="text" id="name" placeholder="Атыңыз">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" placeholder="Құпия сөз">
+
+        <button onclick="sendForm()" style="
+            padding:10px 20px;
+            background:#25D366;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        ">
+            Жіберу
+        </button>
+    </div>
+</div>
+
+<script>
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+function sendForm() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+        alert("Атыңыз бен Email толтырыңыз");
+        return;
+    }
+
+    // ✅ Сәтті жіберілді хабарламасы
+    alert("✅ Сәтті жіберілді! Біз сізбен жақын арада хабарласамыз.");
+
+    // Форманы тазалау
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+
+    // Модалды жабу
+    closeLogin();
+}
+</script>
+</body>
+</html>
+
+<head>
+...
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<section id="mission" style="padding: 80px 20px; text-align: center; background: #f3f5fa;">
+    
+    <h2 style="
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #1b2454;
+    ">Біздің миссиямыз</h2>
+
+    <p style="
+        font-family: 'Poppins', sans-serif;
+        font-size: 19px;
+        color: #333;
+        max-width: 780px;
+        margin: 0 auto 50px auto;
+        line-height: 1.6;
+    ">
+        Балаларға, қарттарға көмектесу арқылы қоғамды жақсарту - біздің басты мақсатымыз.
+        Біз әр адамның қолдауын бағалаймыз және оны нақты нәтижеге айналдырамыз.
+        Сіздің көмегіңіз өзгелерге үміт сыйлайды.
+    </p>
+
+    <div style="
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    ">
+
+        <!-- Білім -->
+        <div style="width: 280px; text-align: center;">
+            <img src="IMG/book-icon.svg" style="width: 70px; margin-bottom: 20px;">
+            <h3 style="
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 22px;
+                color: #1b2454;
+                margin-bottom: 10px;
+            ">Білім (Образование)</h3>
+            <p style="
+                font-family: 'Poppins', sans-serif;
+                font-size: 16px;
+                color: #555;
+                line-height: 1.5;
+            ">
+                Балаларға білім беру - олардың болашағына салынған ең маңызды инвестиция.
+                Біз әр балаға оқуға мүмкіндік беріп, білім алудың қуанышына кенелткіміз келеді.
+            </p>
+        </div>
+
+        <!-- Денсаулық -->
+        <div style="width: 280px; text-align: center;">
+            <img src="IMG/health-icon.svg" style="width: 70px; margin-bottom: 20px;">
+            <h3 style="
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 22px;
+                color: #1b2454;
+                margin-bottom: 10px;
+            ">Денсаулық (Здоровье)</h3>
+            <p style="
+                font-family: 'Poppins', sans-serif;
+                font-size: 16px;
+                color: #555;
+                line-height: 1.5;
+            ">
+                Әр адамның денсаулығы - ең басты байлығы.
+                Біз балаларға, қарттарға медициналық көмек көрсетіп, өмір сапасын жақсартуға тырысамыз.
+            </p>
+        </div>
+
+        <!-- Форс-Мажор -->
+        <div style="width: 280px; text-align: center;">
+            <img src="IMG/alert-icon.svg" style="width: 70px; margin-bottom: 20px;">
+            <h3 style="
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                font-size: 22px;
+                color: #1b2454;
+                margin-bottom: 10px;
+            ">Форс-мажор</h3>
+            <p style="
+                font-family: 'Poppins', sans-serif;
+                font-size: 16px;
+                color: #555;
+                line-height: 1.5;
+            ">
+                Табиғи апаттар мен күтпеген жағдайлар мыңдаған отбасыны қиын жағдайға қалдырады.
+                Біз оларға қолдау көрсетіп, қиындықтарды жеңуге көмектесеміз.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Қалай жұмыс істейміз -->
+<section id="how" style="
+    margin-top: 50px;
+    background-image: url('IMG/how-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 80px 20px;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    font-family: 'Montserrat', sans-serif;
+">
+
+    <!-- Қара мөлдір қабат -->
+    <div style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(17, 19, 65, 0.55);
+        z-index: 1;
+    "></div>
+
+    <!-- Контент -->
+    <div style="
+        position: relative;
+        z-index: 2;
+        max-width: 1100px;
+        margin: 0 auto;
+    ">
+        <h2 style="
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        ">
+            Қалай жұмыс істейміз
+        </h2>
+
+        <p style="
+            font-size: 28px;
+            line-height: 1.7;
+            font-weight: 600;
+            margin-bottom: 30px;
+        ">
+            Табиғи апаттар мен күтпеген жағдайларда біз отбасыларға көмектесеміз.
+        </p>
+
+        <p style="
+            font-size: 30px;
+            line-height: 1.9;
+            font-weight: 400;
+        ">
+            Жалпы, ислам жеке дара емес жамағаттың діні болғандықтан біздерді қашанда өзгеге игі жасауға итермелеп отырады.
+            Осыған байланысты пайғамбар өз хадисінде:
+            «Кімде кім жақсылыққа жол сілтесе сол үшін сауапты болады», деген.
+            Құранның өзінде: «Жақсылыққа жарысыңдар...» делінген.
+            Өйткені, Алла Тағала адамды жақсылық жасауға бейімдеп әу баста фитратпен жаратқан.
+        </p>
+    </div>
+
+</section>
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Біздің айдарлар</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f7f9fc;
+    }
+
+    #ourprojects {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 70px 20px;
+    }
+
+    #ourprojects h2 {
+        text-align: center;
+        font-size: 40px;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .ourprojects-desc {
+        text-align: center;
+        font-size: 18px;
+        line-height: 1.7;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto 60px;
+    }
+
+    .ourprojects-card {
+        display: flex;
+        align-items: center;
+        background: #f7f9fc;
+        padding: 35px 0;
+        border-top: 1px solid #d9dee8;
+    }
+
+    .ourprojects-card:first-of-type {
+        border-top: none;
+    }
+
+    .ourprojects-card img {
+        width: 360px;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .ourprojects-text {
+        padding-left: 40px;
+        flex: 1;
+    }
+
+    .ourprojects-text p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #222;
+    }
+
+    /* 📱 Телефонға */
+    @media (max-width: 768px) {
+        .ourprojects-card {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .ourprojects-text {
+            padding: 25px 0 0;
+        }
+
+        .ourprojects-card img {
+            width: 100%;
+            height: auto;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<section id="ourprojects">
+    <h2>Біздің айдарлар</h2>
+
+    <p class="ourprojects-desc">
+        Қор әлеуметтік проблемамен - Қазақстанда тұрғын үй тапшылығының
+        артуымен және халық жағдайына қол ұшын тигізумен айналысады.
+    </p>
+
+    <!-- CARD 1 -->
+    <div class="ourprojects-card">
+        <img src="IMG/project1.png" alt="Жоба 1">
+        <div class="ourprojects-text">
+            <p>
+                Халықтың жылуымен тағы бір отбасын
+                баспанамен қуанттық.
+            </p>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="ourprojects-card">
+        <img src="IMG/project2.png" alt="Жоба 2">
+        <div class="ourprojects-text">
+            <p>
+                «Жүректен Жүрекке» қайырымдылық қоры жыл сайын әр тәрбиеленушіге
+                өз қабілетіне сәйкес табысқа қол жеткізуге мүмкіндік беретін
+                білім бағдарламаларын іске асыруға ақшалай көмектеседі.
+            </p>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="ourprojects-card">
+        <img src="IMG/project3.png" alt="Жоба 3">
+        <div class="ourprojects-text">
+            <p>
+                Клиникаларға көмек көрсету жобасы.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>
+
+
+ 
+<!-- Ережелер | Бөлек бет -->
+<section id="rules-page" style="
+    width: 100%;
+    background: linear-gradient(135deg, #aabbca, #a9b6c4);
+    padding: 100px 20px;
+    color: white;
+">
+
+    <div style="
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        color: #222;
+        padding: 70px 60px;
+        border-radius: 20px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        font-family: 'Montserrat', Arial, sans-serif;
+    ">
+
+        <h2 style="
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #0f2a44;
+        ">
+            «Жүректен Жүрекке» қорының ережелері
+        </h2>
+
+        <!-- 1 -->
+        <div style="display:flex; gap:25px; margin-bottom:40px;">
+            <div style="
+                min-width:60px;
+                height:60px;
+                border-radius:50%;
+                background:#b1c8ed;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:22px;
+                font-weight:700;
+            ">1</div>
+
+            <div>
+                <h3 style="margin:0 0 10px; font-size:24px; color:#0f2a44;">
+                    Ашықтық
+                </h3>
+                <p style="margin:0; font-size:18px; line-height:1.6; color:#555;">
+                    Қордың қызметі барлық адамдарға қолжетімді.
+                    Елдің кез келген аймағындағы балаларға немесе қарттарға
+                    көмек сұрауға болады.
+                </p>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div style="display:flex; gap:25px; margin-bottom:40px;">
+            <div style="
+                min-width:60px;
+                height:60px;
+                border-radius:50%;
+                background:#b1c8ed;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:22px;
+                font-weight:700;
+            ">2</div>
+
+            <div>
+                <h3 style="margin:0 0 10px; font-size:24px; color:#0f2a44;">
+                    Адалдық
+                </h3>
+                <p style="margin:0; font-size:18px; line-height:1.6; color:#555;">
+                    Барлық жиналған қаражат толықтай нақты қажеттіліктерге
+                    жұмсалады. Әрбір бала мен қарт алынған көмекке лайық.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div style="display:flex; gap:25px;">
+            <div style="
+                min-width:60px;
+                height:60px;
+                border-radius:50%;
+                background:#b1c8ed;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:22px;
+                font-weight:700;
+            ">3</div>
+
+            <div>
+                <h3 style="margin:0 0 10px; font-size:24px; color:#0f2a44;">
+                    Сенімділік
+                </h3>
+                <p style="margin:0; font-size:18px; line-height:1.6; color:#555;">
+                    Қордың көмегі нақты, сенімді және тексерілген.
+                    Әрбір өтініш пен қажеттілік мұқият қаралып,
+                    өңірлік ұйымдармен бірлесе іске асырылады.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div style="height:120px;"></div>
+
+
+
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қайырымдылық жасау</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:40px;
+}
+
+/* ===== DONATE FORM ===== */
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#ffffff;
+    border-radius:20px;
+    padding:30px;
+}
+
+.pay-types{
+    display:flex;
+    gap:12px;
+    background:#0f4f43;
+    padding:15px;
+    border-radius:40px;
+}
+
+.pay-types button{
+    flex:1;
+    padding:12px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.4);
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    opacity:.4;
+}
+
+.pay-types button.active{
+    background:#ffffff;
+    color:#0f4f43;
+    font-weight:bold;
+    opacity:1;
+}
+
+.amounts, .period{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+.amounts button, .period button{
+    padding:14px 28px;
+    border-radius:15px;
+    border:1px solid #d7a47c;
+    background:#fff;
+    color:#d7a47c;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.amounts button.active,
+.period button.active{
+    background:#d7a47c;
+    color:#fff;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    margin-top:10px;
+}
+
+.form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.submit{
+    margin-top:25px;
+    padding:16px 40px;
+    background:#0f4f43;
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* ===== QR ===== */
+#qrBlock{
+    display:none;
+    text-align:center;
+    margin-top:40px;
+}
+
+#qrBlock img{
+    width:220px;
+}
+
+/* ===== NEXT SECTION ===== */
+#donate{
+    margin-top:120px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Қайырымдылық жасау</h2>
+
+<!-- BANK -->
+<div class="pay-types">
+    <button class="active">Kaspi.kz</button>
+</div>
+
+<!-- AMOUNT -->
+<h3>1. Қайырымдылық сомасы</h3>
+<div class="amounts">
+    <button class="active">100 ₸</button>
+    <button>500 ₸</button>
+    <button>1 000 ₸</button>
+    <button>3 000 ₸</button>
+    <button>5 000 ₸</button>
+    <button>10 000 ₸</button>
+</div>
+
+<input type="text" placeholder="Басқа сома ₸">
+
+<!-- PERIOD -->
+<h3>2. Қайырымдылық мерзімі</h3>
+<div class="period">
+    <button>Ай сайын</button>
+    <button>Апта сайын</button>
+    <button>Күн сайын</button>
+    <button class="active">Бір реттік</button>
+</div>
+
+<!-- FORM -->
+<h3>3. Донор мәліметтері</h3>
+<div class="form">
+    <input type="text" placeholder="Есіміңіз">
+    <input type="email" placeholder="E-mail почта">
+</div>
+
+<button class="submit" onclick="donateKaspi()">Қайырымдылық жасау</button>
+
+<!-- QR -->
+<div id="qrBlock" style="display:none; text-align:center; margin-top:40px;">
+    <h3>Kaspi QR арқылы төлеу</h3>
+    <!-- QR СУРЕТТІ ӨЗІҢ ҚОЯСЫҢ -->
+    <img src="IMG/kaspi-qr.png" alt="Kaspi QR" style="width:220px;">
+    <p>Kaspi қосымшасымен QR кодты сканерлеңіз</p>
+</div>
+
+<script>
+function donateKaspi(){
+
+    // 1️⃣ QR көрсету
+    const qr = document.getElementById("qrBlock");
+    qr.style.display = "block";
+    qr.scrollIntoView({ behavior: "smooth" });
+
+    // 2️⃣ КАСПИ СІЛТЕМЕЛЕРІ (МІНДЕТТІ ТҮРДЕ ӨЗІҢНІҢ ЛИНКІҢМЕН АУЫСТЫР)
+    const kaspiWeb = "https://kaspi.kz/pay/yourpaymentlink";
+    const kaspiApp = "kaspi://pay/yourpaymentlink";
+
+    // 3️⃣ Телефон болса — Kaspi app
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        window.location.href = kaspiApp;
+
+        // Егер қосымша ашылмаса → сайтқа өтеді
+        setTimeout(() => {
+            window.location.href = kaspiWeb;
+        }, 1500);
+    } else {
+        // 4️⃣ Компьютерде — Kaspi сайты
+        window.open(kaspiWeb, "_blank");
+    }
+}
+</script>
+
+
+<!-- ===== NEXT SECTION ===== -->
+<section id="donate" style="
+background:#162a66;
+color:white;
+padding:80px 20px;
+text-align:center;
+">
+
+<h1 style="
+font-size:36px;
+font-weight:600;
+line-height:1.4;
+max-width:900px;
+margin:0 auto 40px;
+">
+«Жүректен жүрекке»<br>
+қайырымдылық қоры - негізгі<br>
+мақсаттары мен міндеттері<br>
+айқындалған Жарғыға сәйкес<br>
+әрекет ететін коммерциялық емес<br>
+ұйым.
+</h1>
+
+<p style="
+font-size:18px;
+line-height:1.6;
+max-width:800px;
+margin:0 auto 50px;
+opacity:0.9;
+">
+Адамзаттың ұстазы болған Мұхаммед с.а.у. пайғамбардың өзі:<br>
+«Адамдардың ең қайырлысы ол өзгеге пайдасы тигені» деген.
+</p>
+
+</section>
+
+<script>
+function showQR(){
+    document.getElementById("qrBlock").style.display="block";
+    document.getElementById("qrBlock").scrollIntoView({behavior:"smooth"});
+}
+
+/* ACTIVE LOGIC */
+document.querySelectorAll('.amounts button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.amounts button')
+        .forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+
+document.querySelectorAll('.period button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.period button')
+        .forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
+<!-- Help Requirements -->
+<section id="requirements" style="padding:80px 20px; background:#fff;">
+
+    <h2 style="
+        font-size:42px;
+        font-weight:700;
+        color:#0b5d4a;
+        max-width:1100px;
+        margin:0 auto 25px;
+        text-align:center;
+    ">
+        Сондай-ақ өтініш беруші осы санаттардың біріне жатуы керек:
+    </h2>
+
+    <p style="
+        max-width:1000px;
+        margin:0 auto 60px;
+        font-size:20px;
+        line-height:1.7;
+        color:#444;
+        text-align:center;
+    ">
+        Көмек сұраған адам соңғы 5 жыл ішінде Қазақстан Республикасының аумағында
+        оның атына тіркелген жылжымайтын мүлік пен мүлікке иелік етпеуге тиіс.
+    </p>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:35px;
+        max-width:1200px;
+        margin:0 auto;
+    ">
+
+        <!-- 1 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon1.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                Жетім балалар
+            </h3>
+            <p style="color:#555;">
+                Ата-анасының қамқорлығынсыз қалған және 18 жасқа толмаған балалар
+            </p>
+        </div>
+
+        <!-- 2 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon6.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                Ауыр науқастар
+            </h3>
+            <p style="color:#555;">
+                Отбасы мүшелерінің бірінде ауыр сырқаты бар отбасылар
+            </p>
+        </div>
+
+        <!-- 3 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon3.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                Көпбалалы отбасылар
+            </h3>
+            <p style="color:#555;">
+                18 жасқа дейінгі балалары бар көпбалалы отбасылар
+            </p>
+        </div>
+
+        <!-- 4 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon2.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                Қиын жағдайдағы отбасылар
+            </h3>
+            <p style="color:#555;">
+                Аса қиын өмірлік жағдайдағы отбасылар (қордың қарауы бойынша)
+            </p>
+        </div>
+
+        <!-- 5 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon5.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                18 жасқа дейінгі балалары бар отбасылар
+            </h3>
+            <p style="color:#555;">
+                7 және одан да көп баласы бар толық отбасылар
+            </p>
+        </div>
+
+        <!-- 6 -->
+        <div style="border:1px solid #555; border-radius:18px; padding:30px; text-align:center;">
+            <img src="IMG/icon4.jpg" style="width:70px; margin-bottom:20px;">
+            <h3 style="font-size:22px; margin-bottom:10px; color:#555;">
+                Мүгедектер
+            </h3>
+            <p style="color:#555;">
+                І және ІІ топтағы мүгедектігі бар отбасылар,
+                сондай-ақ ата-анасының екеуі де мүгедек болып табылатын отбасылар
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BUTTON -->
+<div style="
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSepmwcHGiblzqNwfG2WL2_TDkK7QMODuxm9PucFe_YNCg8XKg/viewform?usp=publish-editor"
+       target="_blank"
+       style="
+        background:#d39b6a;
+        color:white;
+        padding:18px 44px;
+        border-radius:18px;
+        font-size:20px;
+        font-weight:600;
+        text-decoration:none;
+        display:inline-flex;
+        align-items:center;
+        gap:12px;
+        box-shadow:0 8px 25px rgba(0,0,0,0.15);
+        transition:0.3s;
+       "
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'"
+    >
+        ✏️ Форманы толтыру
+    </a>
+</div>
+
+<div style="height:100px;"></div>
+ 
+<!-- Contact -->
+<section id="contact" style="
+    background: linear-gradient(rgba(10,20,60,0.7), rgba(10,20,60,0.7)),
+    url('your-background.jpg') center/cover no-repeat;
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+">
+
+    <div style="
+        background: white;
+        padding: 60px 40px;
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+        border-radius: 4px;
+    ">
+
+        <p style="
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        ">
+            «Біз сіздердің кез келген сұрақтарыңызға ашықпыз»
+        </p>
+
+        <p style="
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 50px;
+        ">
+            Телефон немесе электрондық пошта арқылы хабарласыңыз –<br>
+            біз әрқашан көмек көрсетуге дайынбыз.
+        </p>
+
+        <p style="
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        ">
+            8 705 168 44 73
+        </p>
+
+        <p style="
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 50px;
+        ">
+            @zhurektenzhurekke.gmail.com
+        </p>
+
+        <!-- Social icons -->
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <a href="#" style="
+                width: 45px;
+                height: 45px;
+                background: #f5a400;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            ">X</a>
+
+            <a href="#" style="
+                width: 45px;
+                height: 45px;
+                background: #f5a400;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            ">VK</a>
+
+            <a href="#" style="
+                width: 45px;
+                height: 45px;
+                background: #f5a400;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            ">TG</a>
+        </div>
+    </div>
+</section>
+
+<footer style="
+    background: #253d6d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+">
+    <p>© 2026 Жүректен жүрекке. Барлық құқықтар қорғалған.</p>
+</footer>    
+
